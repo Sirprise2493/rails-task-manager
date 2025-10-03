@@ -1,0 +1,22 @@
+<h1><%= @task.title %></h1>
+
+<p>
+  <strong>Details:</strong><br>
+  <%= @task.details.presence || "(keine Details)" %>
+</p>
+
+<p>
+  <strong>Status:</strong>
+  <%= @task.completed ? "✅ Erledigt" : "❌ Offen" %>
+</p>
+
+<hr>
+
+<%= link_to "Bearbeiten", edit_task_path(@task), class: "btn btn-primary" %>
+
+<%= button_to "Löschen", task_path(@task), method: :delete,
+      data: { turbo_confirm: "Wirklich löschen?" },
+      class: "btn btn-danger" %>
+
+<br><br>
+<%= link_to "Zurück zur Liste", tasks_path, class: "btn btn-secondary" %>

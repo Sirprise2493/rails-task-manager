@@ -1,0 +1,33 @@
+<h1>My Tasks</h1>
+
+<ul>
+  <% @tasks.each do |task| %>
+    <li style="display:flex; align-items:center; gap:.75rem;">
+      <%= form_with model: task, class: "inline" do |f| %>  <!-- url: kann weg -->
+        <label style="display:inline-flex; gap:.5rem; align-items:center;">
+          <%= f.check_box :completed, { onchange: 'this.form.requestSubmit()' } %>
+          <span style="<%= 'text-decoration: line-through;' if task.completed %>">
+            <%= link_to task.title, task_path(task) %>  <!-- ← ID wird mitgegeben -->
+          </span>
+        </label>
+      <% end %>
+
+      <%= button_to "🗑️", task_path(task),
+            method: :delete,
+            form:  { data: { turbo_confirm: "Wirklich löschen?" }, class: "inline" },
+            class: "icon-btn",
+            title: "Löschen" %>
+    </li>
+  <% end %>
+</ul>
+
+<hr>
+
+<%= link_to "New task", new_task_path, class: "btn btn-primary" %>
+
+
+
+<style>
+  .inline { display:inline; }
+  .icon-btn { background:none; border:0; padding:0; cursor:pointer; font-size:1rem; line-height:1; }
+</style>
